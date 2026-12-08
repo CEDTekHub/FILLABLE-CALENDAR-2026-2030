@@ -1,0 +1,11 @@
+{
+  "name": "2026–2030 Teacher Lesson & 5-Year Fillable Calendar",
+  "short_name": "CedTekHub Planner",
+  "description": "5-Year Teacher Lesson Planner & A4 Landscape Fillable Calendar powered by CedTekHub™",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#243B31",
+  "theme_color": "#243B31"
+}
