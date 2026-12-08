@@ -3,9 +3,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#243B31">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="CedTekHub Planner">
+  <link rel="manifest" href="./manifest.json" id="staticManifestLink">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
   <title>2026–2030 Teacher Lesson &amp; 5-Year Fillable Calendar — CedTekHub™</title>
   <style>
     @page {
@@ -2057,15 +2061,15 @@
       }
     }
   </style>
-<link rel="manifest" href="blob:null/b5cc2f5a-3ed1-4d99-8904-06d158307be2"></head>
-<body data-theme="forest">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script></head>
+<body data-theme="forest" class="hide-summary-panel">
 
   <!-- Interactive Control Toolbar -->
-  <header class="control-bar" aria-label="Calendar Navigation and Controls">
+  <header class="control-bar" aria-label="Calendar Navigation and Controls" style="">
     <div class="bar-row">
       <div class="brand-group">
         <span class="brand-title">2026–2030 Editorial Planner · 5-Year Edition</span>
-        <span class="live-clock-pill" id="liveHeaderClock" title="Current Date &amp; Time">Tue, Dec 8, 2026 · 11:00:07 AM</span>
+        <span class="live-clock-pill" id="liveHeaderClock" title="Current Date &amp; Time">Tue, Dec 8, 2026 · 11:10:52 AM</span>
         <span class="save-indicator" id="saveIndicator" role="status">Saved offline</span>
         <span class="creator-badge">Powered by CedTekHub™</span>
       </div>
@@ -2087,7 +2091,7 @@
           <span>📚</span> Schedule
         </button>
         <button type="button" class="btn active-toggle" id="btnToggleScheduleMode" title="Toggle Populated Schedules between Space-Saving Dropdown and Expanded Pills"><span>▾</span> Classes: Dropdown</button>
-        <button type="button" class="btn active-toggle" id="btnToggleSummaryPanel" title="Show or Hide the Right-Side Monthly Entries Summary Panel"><span>📋</span> Hide Summary</button>
+        <button type="button" class="btn" id="btnToggleSummaryPanel" title="Show or Hide the Right-Side Monthly Entries Summary Panel"><span>📋</span> Show Summary</button>
         <button type="button" class="btn" id="btnToggleA4Preview" title="Toggle between Full Widescreen Fit and Exact A4 Landscape Print Preview">
           <span>👁️</span> A4 Preview
         </button>
@@ -2107,7 +2111,7 @@
         <button type="button" class="btn" id="btnOpenGithubModal" title="Download data.json or standalone HTML for GitHub Pages sync">
           <span>🐙</span> GitHub Sync
         </button>
-        <button type="button" class="btn btn-accent" id="btnDownloadAppZip" title="Download ready-to-upload GitHub &amp; PWA ZIP package (index.html, manifest.json, sw.js)">
+        <button type="button" class="btn btn-accent" id="btnDownloadAppZip" title="Download ready-to-upload GitHub &amp; PWA ZIP package (index.html, manifest.json, sw.js, icons)">
           <span>📦</span> App ZIP
         </button>
         <button type="button" class="btn" id="btnRestoreHolidays" title="Restore Official Public Holidays for 2026–2030">
@@ -2200,7 +2204,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div class="toast-message" id="toastMessage" role="status" aria-live="polite"></div>
+  <div class="toast-message" id="toastMessage" role="status" aria-live="polite">Switched to Space-Saving Schedule Dropdowns!</div>
 
   <!-- =========================================================
        MODAL 0: ENLARGED QUICK DATE PANEL
@@ -2209,8 +2213,8 @@
     <div class="modal-dialog modal-compact" id="quickDateDialog">
       <div class="modal-header">
         <div class="modal-header-left">
-          <h2 class="modal-title" id="quickDateTitle">Date Quick Editor</h2>
-          <span class="modal-subtitle-badge" id="quickDateWeekday">—</span>
+          <h2 class="modal-title" id="quickDateTitle">December 8, 2026</h2>
+          <span class="modal-subtitle-badge" id="quickDateWeekday">Tuesday</span>
         </div>
         <div class="modal-header-actions">
           <button type="button" class="btn" id="btnQuickPrevDay" title="Previous Day">← Prev</button>
@@ -2225,7 +2229,7 @@
         <div class="hub-status-strip">
           <span style="font-size:11.5px; font-weight:700; color:var(--sage-primary);">Quick Day Tag:</span>
           <div class="hub-status-pills" id="quickDateTagPills">
-            <button type="button" class="hub-tag-btn" data-quick-tag="">None</button>
+            <button type="button" class="hub-tag-btn active" data-quick-tag="">None</button>
             <button type="button" class="hub-tag-btn" data-quick-tag="holiday">☀️ Holiday</button>
             <button type="button" class="hub-tag-btn" data-quick-tag="personal">👤 Personal Leave</button>
             <button type="button" class="hub-tag-btn" data-quick-tag="sick">🤒 Sick Leave</button>
@@ -2239,7 +2243,7 @@
             <label for="quickDateNotesInput" style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--sage-primary);">
               📝 Spacious Daily Notes &amp; Schedule Entry
             </label>
-            <span id="quickDateClassesBadge" style="font-size:11px; color:var(--sage-muted); font-weight:600;"></span>
+            <span id="quickDateClassesBadge" style="font-size:11px; color:var(--sage-muted); font-weight:600;">No classes scheduled</span>
           </div>
           <textarea id="quickDateNotesInput" class="quick-date-textarea" placeholder="Type your full daily reminders, events, meeting notes, or reminders comfortably here..."></textarea>
         </div>
@@ -2487,7 +2491,7 @@
             </label>
           </div>
 
-          <div class="print-months-grid" id="printMonthsCheckboxes"></div>
+          <div class="print-months-grid" id="printMonthsCheckboxes"><label class="print-month-chk-label"><input type="checkbox" value="0">1. Jan</label><label class="print-month-chk-label"><input type="checkbox" value="1">2. Feb</label><label class="print-month-chk-label"><input type="checkbox" value="2">3. Mar</label><label class="print-month-chk-label"><input type="checkbox" value="3">4. Apr</label><label class="print-month-chk-label"><input type="checkbox" value="4">5. May</label><label class="print-month-chk-label"><input type="checkbox" value="5">6. Jun</label><label class="print-month-chk-label"><input type="checkbox" value="6">7. Jul</label><label class="print-month-chk-label"><input type="checkbox" value="7">8. Aug</label><label class="print-month-chk-label"><input type="checkbox" value="8">9. Sep</label><label class="print-month-chk-label"><input type="checkbox" value="9">10. Oct</label><label class="print-month-chk-label"><input type="checkbox" value="10">11. Nov</label><label class="print-month-chk-label"><input type="checkbox" value="11">12. Dec</label></div>
 
           <div class="sched-row-flex" style="justify-content: space-between; margin-top: 4px;">
             <div style="display: flex; gap: 6px; flex-wrap: wrap;">
@@ -2533,7 +2537,7 @@
         <div class="sched-panel-box">
           <strong style="font-size:12.5px; color:var(--sage-primary);">1. One-Click Complete GitHub Pages &amp; PWA ZIP Package</strong>
           <p style="margin:0; font-size:11.5px; color:var(--text-muted); line-height:1.45;">
-            Downloads a ready-to-upload <strong><code>cedtekhub-planner-github.zip</code></strong> bundle containing <strong><code>index.html</code></strong> (with all your current schedules, notes, and images embedded), <strong><code>manifest.json</code></strong>, <strong><code>sw.js</code></strong>, and <strong><code>README.md</code></strong>. Unzip and drag all 4 files straight into your GitHub repository!
+            Downloads a ready-to-upload <strong><code>cedtekhub-planner-github.zip</code></strong> bundle containing <strong><code>index.html</code></strong> (with all your current schedules, notes, and images embedded), <strong><code>manifest.json</code></strong>, <strong><code>icon-192.png</code></strong>, <strong><code>icon-512.png</code></strong>, <strong><code>sw.js</code></strong>, and <strong><code>README.md</code></strong>. Unzip and upload all 6 files straight into your GitHub repository so Chrome, Edge, Android, and Safari detect it as an installable app!
           </p>
           <div class="sched-row-flex">
             <button type="button" class="btn btn-accent" id="btnDownloadCompleteZipModal">
@@ -2566,7 +2570,7 @@
   </div>
 
   <!-- Main Printable A4 Sheets Container -->
-  <main class="sheets-viewport" id="sheetsContainer" aria-label="2026 to 2030 Monthly Calendar Sheets"><div class="a4-preview-banner">
+  <main class="sheets-viewport" id="sheetsContainer" aria-label="2026 to 2030 Monthly Calendar Sheets" style=""><div class="a4-preview-banner">
       <span>👁️ Exact A4 Landscape Print Preview (297mm × 210mm) — Ready-to-Print Layout</span>
       <button type="button" class="btn btn-primary" id="btnExitA4Preview">Exit A4 Preview</button>
     </div><section class="a4-sheet hidden-sheet" data-year="2026" data-month-index="0" data-month-key="2026-01"><header class="sheet-header"><div class="month-title-block">
@@ -6449,7 +6453,6 @@
         clone.querySelectorAll('.today-badge, .day-tag-controls, .day-expand-btn, .mini-task-actions').forEach((el) => el.remove());
         clone.querySelectorAll('.day-cell.is-today').forEach((el) => { el.style.boxShadow = 'none'; });
 
-        // Replace textareas/inputs with crisp static text nodes for reliable canvas capture
         const origTextareas = origSheet.querySelectorAll('textarea');
         const cloneTextareas = clone.querySelectorAll('textarea');
         cloneTextareas.forEach((cta, i) => {
@@ -6497,7 +6500,6 @@
         const viewportEl = document.getElementById('sheetsContainer');
         const controlBarEl = document.querySelector('.control-bar');
 
-        // Render in normal document flow at top-left (0,0) so html2canvas never clips fixed/scrolled layers
         const host = document.createElement('div');
         host.style.cssText = 'position:relative; width:1122px; height:793px; margin:0 auto; background:#FAF9F6; overflow:hidden; z-index:9999;';
 
@@ -6616,9 +6618,63 @@
       document.getElementById('btnClosePrintOptionsBottom').addEventListener('click', () => printOptionsModal.classList.remove('open'));
 
       // =========================================================
-      // GITHUB SYNC & COMPLETE APP ZIP PACKAGER
+      // GITHUB SYNC & COMPLETE APP ZIP PACKAGER (WITH REAL PNG ICONS)
       // =========================================================
       const githubModal = document.getElementById('githubModal');
+
+      function renderAppIconPngBytes(size) {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const r = Math.round(size * 0.18);
+
+        // Background rounded square
+        ctx.fillStyle = '#243B31';
+        ctx.beginPath();
+        ctx.moveTo(r, 0);
+        ctx.arcTo(size, 0, size, size, r);
+        ctx.arcTo(size, size, 0, size, r);
+        ctx.arcTo(0, size, 0, 0, r);
+        ctx.arcTo(0, 0, size, 0, r);
+        ctx.closePath();
+        ctx.fill();
+
+        // Inner paper card
+        const pad = Math.round(size * 0.13);
+        const cardW = size - pad * 2;
+        const cardH = Math.round(size * 0.72);
+        const cardY = Math.round(size * 0.16);
+        ctx.fillStyle = '#FAF9F6';
+        ctx.fillRect(pad, cardY, cardW, cardH);
+
+        // Terracotta header strip
+        ctx.fillStyle = '#8C4A32';
+        ctx.fillRect(pad, cardY, cardW, Math.round(cardH * 0.28));
+
+        // Header year text
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `bold ${Math.round(size * 0.095)}px Georgia, serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('2026–2030', size / 2, cardY + Math.round(cardH * 0.14));
+
+        // Center date numeral
+        ctx.fillStyle = '#243B31';
+        ctx.font = `bold ${Math.round(size * 0.25)}px Georgia, serif`;
+        ctx.fillText('31', size / 2, cardY + Math.round(cardH * 0.58));
+
+        // Brand footer
+        ctx.fillStyle = '#2C4A3E';
+        ctx.font = `bold ${Math.round(size * 0.068)}px sans-serif`;
+        ctx.fillText('CedTekHub™', size / 2, cardY + Math.round(cardH * 0.86));
+
+        const dataUrl = canvas.toDataURL('image/png');
+        const binStr = atob(dataUrl.split(',')[1]);
+        const bytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+        return bytes;
+      }
 
       function buildStandaloneHtmlString() {
         const docClone = document.documentElement.cloneNode(true);
@@ -6633,7 +6689,6 @@
         return '<!DOCTYPE html>\n' + docClone.outerHTML;
       }
 
-      // Minimal Pure-JS Store-Mode ZIP Archive Builder (Zero External Dependencies)
       function createZipBlob(files) {
         const encoder = new TextEncoder();
         const crcTable = new Uint32Array(256);
@@ -6716,7 +6771,11 @@
 
       function downloadCompleteGithubZip() {
         const indexHtml = buildStandaloneHtmlString();
+        const icon192Bytes = renderAppIconPngBytes(192);
+        const icon512Bytes = renderAppIconPngBytes(512);
+
         const manifestJson = JSON.stringify({
+          id: './index.html',
           name: '2026–2030 Teacher Lesson & 5-Year Fillable Calendar',
           short_name: 'CedTekHub Planner',
           description: '5-Year Teacher Lesson Planner & A4 Landscape Fillable Calendar powered by CedTekHub™',
@@ -6725,12 +6784,16 @@
           display: 'standalone',
           orientation: 'landscape',
           background_color: '#243B31',
-          theme_color: '#243B31'
+          theme_color: '#243B31',
+          icons: [
+            { src: './icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
         }, null, 2);
 
         const swJs = [
-          "const CACHE_NAME = 'cedtekhub-planner-v2';",
-          "const ASSETS = ['./', './index.html', './manifest.json'];",
+          "const CACHE_NAME = 'cedtekhub-planner-v3';",
+          "const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];",
           "self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); });",
           "self.addEventListener('activate', (e) => { e.waitUntil(clients.claim()); });",
           "self.addEventListener('fetch', (e) => { e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request))); });"
@@ -6740,16 +6803,18 @@
           '# 2026–2030 Teacher Lesson & 5-Year Fillable Calendar',
           '**Powered by CedTekHub™**',
           '',
-          '## Quick GitHub Pages Setup',
-          '1. Upload `index.html`, `manifest.json`, and `sw.js` to the root of your GitHub repository.',
+          '## Quick GitHub Pages & PWA App Setup',
+          '1. Upload `index.html`, `manifest.json`, `sw.js`, `icon-192.png`, and `icon-512.png` to the root of your GitHub repository.',
           '2. Open **Settings → Pages** and deploy from `main` branch (`/root`).',
-          '3. Open your GitHub Pages URL and install it as a standalone app!'
+          '3. Open your GitHub Pages URL (`https://yourusername.github.io/`) in Chrome, Edge, Android, or Safari and click **Install App**!'
         ].join('\n');
 
         const zipBlob = createZipBlob([
           { name: 'index.html', content: indexHtml },
           { name: 'manifest.json', content: manifestJson },
           { name: 'sw.js', content: swJs },
+          { name: 'icon-192.png', content: icon192Bytes },
+          { name: 'icon-512.png', content: icon512Bytes },
           { name: 'README.md', content: readmeMd }
         ]);
 
@@ -6761,7 +6826,7 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast('Downloaded cedtekhub-planner-github.zip!');
+        showToast('Downloaded cedtekhub-planner-github.zip with PWA icons!');
       }
 
       document.getElementById('btnOpenGithubModal').addEventListener('click', () => {
@@ -6828,35 +6893,14 @@
       });
 
       // =========================================================
-      // PWA MANIFEST, SERVICE WORKER & INSTALL PROMPT
+      // PWA SERVICE WORKER & INSTALL PROMPT
       // =========================================================
       let deferredPwaPrompt = null;
 
       function initPwaSupport() {
         try {
-          const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#243B31"/><rect x="64" y="96" width="384" height="352" rx="36" fill="#FAF9F6"/><rect x="64" y="96" width="384" height="88" rx="36" fill="#8C4A32"/><text x="256" y="154" font-family="Georgia, serif" font-size="44" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2026–2030</text><text x="256" y="310" font-family="Georgia, serif" font-size="136" font-weight="bold" fill="#243B31" text-anchor="middle">📅</text><text x="256" y="408" font-family="sans-serif" font-size="34" font-weight="bold" fill="#2C4A3E" text-anchor="middle">CedTekHub™</text></svg>`;
-          const svgBlob = new Blob([iconSvg], { type: 'image/svg+xml' });
-          const iconUrl = URL.createObjectURL(svgBlob);
-
-          const manifestObj = {
-            name: '2026–2030 Teacher Lesson & 5-Year Fillable Calendar',
-            short_name: 'CedTekHub Planner',
-            start_url: window.location.href,
-            display: 'standalone',
-            orientation: 'landscape',
-            background_color: '#243B31',
-            theme_color: '#243B31',
-            icons: [
-              { src: iconUrl, sizes: '192x192', type: 'image/svg+xml' },
-              { src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }
-            ]
-          };
-          const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-          const manifestLink = document.createElement('link');
-          manifestLink.rel = 'manifest';
-          manifestLink.href = URL.createObjectURL(manifestBlob);
-          document.head.appendChild(manifestLink);
-
+          // Keep static <link rel="manifest" href="./manifest.json"> intact when hosted over HTTP/HTTPS
+          // so Chrome/Edge/Android can validate real PNG icons and installability!
           if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
             navigator.serviceWorker.register('./sw.js').catch(() => {});
           }
@@ -7066,4 +7110,4 @@
     })();
   </script>
 
-<script id="cedtekhub-embedded-data" type="application/json">{"version":3,"creator":"CedTekHub™","scheduleTemplate":[{"weekday":1,"period":"Period 3","time":"10:30–11:10","subject":"Flexible Learning: International Education 6","color":"purple"},{"weekday":1,"period":"Period 4","time":"11:20–12:00","subject":"Flexible Learning: International Education 3","color":"blue"},{"weekday":1,"period":"Period 5","time":"13:30–14:10","subject":"Flexible Learning: International Education 1","color":"teal"},{"weekday":1,"period":"Period 7","time":"15:20–16:00","subject":"Life English 3","color":"amber"},{"weekday":2,"period":"Period 4","time":"11:20–12:00","subject":"Flexible Learning: International Education 2","color":"green"},{"weekday":2,"period":"Period 5","time":"13:30–14:10","subject":"Flexible Learning: International Education 6","color":"purple"},{"weekday":2,"period":"Period 7","time":"15:20–16:00","subject":"Life English 4","color":"pink"},{"weekday":3,"period":"Period 1","time":"08:40–09:20","subject":"Flexible Learning: International Education 1","color":"teal"},{"weekday":3,"period":"Period 2","time":"09:30–10:10","subject":"Flexible Learning: International Education 4","color":"blue"},{"weekday":3,"period":"Period 3","time":"10:30–11:10","subject":"Flexible Learning: International Education 2","color":"green"},{"weekday":3,"period":"Period 4","time":"11:20–12:00","subject":"Flexible Learning: International Education 5","color":"amber"},{"weekday":4,"period":"Period 4","time":"11:20–12:00","subject":"Flexible Learning: International Education 5","color":"amber"},{"weekday":4,"period":"Period 5","time":"13:30–14:10","subject":"Flexible Learning: International Education 6","color":"purple"},{"weekday":4,"period":"Period 6","time":"14:25–15:05","subject":"Flexible Learning: International Education 5","color":"pink"},{"weekday":4,"period":"Period 7","time":"15:20–16:00","subject":"Flexible Learning: International Education 4","color":"blue"},{"weekday":5,"period":"Period 2","time":"09:30–10:10","subject":"Flexible Learning: International Education 1","color":"teal"},{"weekday":5,"period":"Period 3","time":"10:30–11:10","subject":"Flexible Learning: International Education 2","color":"green"},{"weekday":5,"period":"Period 4","time":"11:20–12:00","subject":"Flexible Learning: International Education 3","color":"blue"}],"months":{"2026-01":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2026-01-01":"New Year's Day","2026-01-19":"MLK Jr. Day"},"dayTags":{"2026-01-01":"holiday","2026-01-19":"holiday"},"dayDetails":{}},"2026-02":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2026-02-16":"Presidents' Day"},"dayTags":{"2026-02-16":"holiday"},"dayDetails":{}},"2026-03":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{},"dayTags":{},"dayDetails":{}},"2026-04":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2026-04-03":"Good Friday","2026-04-05":"Easter Sunday"},"dayTags":{"2026-04-03":"holiday","2026-04-05":"holiday"},"dayDetails":{}},"2026-05":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2026-05-25":"Memorial Day"},"dayTags":{"2026-05-25":"holiday"},"dayDetails":{}},"2026-06":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2026-06-19":"Juneteenth"},"dayTags":{"2026-06-19":"holiday"},"dayDetails":{}},"2026-07":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2026-07-04":"Independence Day"},"dayTags":{"2026-07-04":"holiday"},"dayDetails":{}},"2026-08":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{},"dayTags":{},"dayDetails":{}},"2026-09":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2026-09-07":"Labor Day"},"dayTags":{"2026-09-07":"holiday"},"dayDetails":{}},"2026-10":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2026-10-12":"Indigenous Peoples' / Columbus Day"},"dayTags":{"2026-10-12":"holiday"},"dayDetails":{}},"2026-11":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2026-11-11":"Veterans Day","2026-11-26":"Thanksgiving Day"},"dayTags":{"2026-11-11":"holiday","2026-11-26":"holiday"},"dayDetails":{}},"2026-12":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2026-12-25":"Christmas Day"},"dayTags":{"2026-12-25":"holiday"},"dayDetails":{}},"2027-01":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2027-01-01":"New Year's Day","2027-01-18":"MLK Jr. Day"},"dayTags":{"2027-01-01":"holiday","2027-01-18":"holiday"},"dayDetails":{}},"2027-02":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2027-02-15":"Presidents' Day"},"dayTags":{"2027-02-15":"holiday"},"dayDetails":{}},"2027-03":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2027-03-26":"Good Friday","2027-03-28":"Easter Sunday"},"dayTags":{"2027-03-26":"holiday","2027-03-28":"holiday"},"dayDetails":{}},"2027-04":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{},"dayTags":{},"dayDetails":{}},"2027-05":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2027-05-31":"Memorial Day"},"dayTags":{"2027-05-31":"holiday"},"dayDetails":{}},"2027-06":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2027-06-19":"Juneteenth"},"dayTags":{"2027-06-19":"holiday"},"dayDetails":{}},"2027-07":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2027-07-04":"Independence Day"},"dayTags":{"2027-07-04":"holiday"},"dayDetails":{}},"2027-08":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{},"dayTags":{},"dayDetails":{}},"2027-09":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2027-09-06":"Labor Day"},"dayTags":{"2027-09-06":"holiday"},"dayDetails":{}},"2027-10":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2027-10-11":"Indigenous Peoples' / Columbus Day"},"dayTags":{"2027-10-11":"holiday"},"dayDetails":{}},"2027-11":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2027-11-11":"Veterans Day","2027-11-25":"Thanksgiving Day"},"dayTags":{"2027-11-11":"holiday","2027-11-25":"holiday"},"dayDetails":{}},"2027-12":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2027-12-25":"Christmas Day"},"dayTags":{"2027-12-25":"holiday"},"dayDetails":{}},"2028-01":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2028-01-01":"New Year's Day","2028-01-17":"MLK Jr. Day"},"dayTags":{"2028-01-01":"holiday","2028-01-17":"holiday"},"dayDetails":{}},"2028-02":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2028-02-21":"Presidents' Day"},"dayTags":{"2028-02-21":"holiday"},"dayDetails":{}},"2028-03":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{},"dayTags":{},"dayDetails":{}},"2028-04":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2028-04-14":"Good Friday","2028-04-16":"Easter Sunday"},"dayTags":{"2028-04-14":"holiday","2028-04-16":"holiday"},"dayDetails":{}},"2028-05":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2028-05-29":"Memorial Day"},"dayTags":{"2028-05-29":"holiday"},"dayDetails":{}},"2028-06":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2028-06-19":"Juneteenth"},"dayTags":{"2028-06-19":"holiday"},"dayDetails":{}},"2028-07":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2028-07-04":"Independence Day"},"dayTags":{"2028-07-04":"holiday"},"dayDetails":{}},"2028-08":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{},"dayTags":{},"dayDetails":{}},"2028-09":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2028-09-04":"Labor Day"},"dayTags":{"2028-09-04":"holiday"},"dayDetails":{}},"2028-10":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2028-10-09":"Indigenous Peoples' / Columbus Day"},"dayTags":{"2028-10-09":"holiday"},"dayDetails":{}},"2028-11":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2028-11-11":"Veterans Day","2028-11-23":"Thanksgiving Day"},"dayTags":{"2028-11-11":"holiday","2028-11-23":"holiday"},"dayDetails":{}},"2028-12":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2028-12-25":"Christmas Day"},"dayTags":{"2028-12-25":"holiday"},"dayDetails":{}},"2029-01":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2029-01-01":"New Year's Day","2029-01-15":"MLK Jr. Day"},"dayTags":{"2029-01-01":"holiday","2029-01-15":"holiday"},"dayDetails":{}},"2029-02":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2029-02-19":"Presidents' Day"},"dayTags":{"2029-02-19":"holiday"},"dayDetails":{}},"2029-03":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2029-03-30":"Good Friday"},"dayTags":{"2029-03-30":"holiday"},"dayDetails":{}},"2029-04":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2029-04-01":"Easter Sunday"},"dayTags":{"2029-04-01":"holiday"},"dayDetails":{}},"2029-05":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2029-05-28":"Memorial Day"},"dayTags":{"2029-05-28":"holiday"},"dayDetails":{}},"2029-06":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2029-06-19":"Juneteenth"},"dayTags":{"2029-06-19":"holiday"},"dayDetails":{}},"2029-07":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2029-07-04":"Independence Day"},"dayTags":{"2029-07-04":"holiday"},"dayDetails":{}},"2029-08":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{},"dayTags":{},"dayDetails":{}},"2029-09":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2029-09-03":"Labor Day"},"dayTags":{"2029-09-03":"holiday"},"dayDetails":{}},"2029-10":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2029-10-08":"Indigenous Peoples' / Columbus Day"},"dayTags":{"2029-10-08":"holiday"},"dayDetails":{}},"2029-11":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2029-11-11":"Veterans Day","2029-11-22":"Thanksgiving Day"},"dayTags":{"2029-11-11":"holiday","2029-11-22":"holiday"},"dayDetails":{}},"2029-12":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2029-12-25":"Christmas Day"},"dayTags":{"2029-12-25":"holiday"},"dayDetails":{}},"2030-01":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2030-01-01":"New Year's Day","2030-01-21":"MLK Jr. Day"},"dayTags":{"2030-01-01":"holiday","2030-01-21":"holiday"},"dayDetails":{}},"2030-02":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2030-02-18":"Presidents' Day"},"dayTags":{"2030-02-18":"holiday"},"dayDetails":{}},"2030-03":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{},"dayTags":{},"dayDetails":{}},"2030-04":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2030-04-19":"Good Friday","2030-04-21":"Easter Sunday"},"dayTags":{"2030-04-19":"holiday","2030-04-21":"holiday"},"dayDetails":{}},"2030-05":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2030-05-27":"Memorial Day"},"dayTags":{"2030-05-27":"holiday"},"dayDetails":{}},"2030-06":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2030-06-19":"Juneteenth"},"dayTags":{"2030-06-19":"holiday"},"dayDetails":{}},"2030-07":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2030-07-04":"Independence Day"},"dayTags":{"2030-07-04":"holiday"},"dayDetails":{}},"2030-08":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{},"dayTags":{},"dayDetails":{}},"2030-09":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2030-09-02":"Labor Day"},"dayTags":{"2030-09-02":"holiday"},"dayDetails":{}},"2030-10":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2030-10-14":"Indigenous Peoples' / Columbus Day"},"dayTags":{"2030-10-14":"holiday"},"dayDetails":{}},"2030-11":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2030-11-11":"Veterans Day","2030-11-28":"Thanksgiving Day"},"dayTags":{"2030-11-11":"holiday","2030-11-28":"holiday"},"dayDetails":{}},"2030-12":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2030-12-25":"Christmas Day"},"dayTags":{"2030-12-25":"holiday"},"dayDetails":{}}}}</script></body></html>
+<script id="cedtekhub-embedded-data" type="application/json">{"version":3,"creator":"CedTekHub™","scheduleTemplate":[{"weekday":1,"period":"Period 3","time":"10:30–11:10","subject":"Flexible Learning: International Education 6","color":"purple"},{"weekday":1,"period":"Period 4","time":"11:20–12:00","subject":"Flexible Learning: International Education 3","color":"blue"},{"weekday":1,"period":"Period 5","time":"13:30–14:10","subject":"Flexible Learning: International Education 1","color":"teal"},{"weekday":1,"period":"Period 7","time":"15:20–16:00","subject":"Life English 3","color":"amber"},{"weekday":2,"period":"Period 4","time":"11:20–12:00","subject":"Flexible Learning: International Education 2","color":"green"},{"weekday":2,"period":"Period 5","time":"13:30–14:10","subject":"Flexible Learning: International Education 6","color":"purple"},{"weekday":2,"period":"Period 7","time":"15:20–16:00","subject":"Life English 4","color":"pink"},{"weekday":3,"period":"Period 1","time":"08:40–09:20","subject":"Flexible Learning: International Education 1","color":"teal"},{"weekday":3,"period":"Period 2","time":"09:30–10:10","subject":"Flexible Learning: International Education 4","color":"blue"},{"weekday":3,"period":"Period 3","time":"10:30–11:10","subject":"Flexible Learning: International Education 2","color":"green"},{"weekday":3,"period":"Period 4","time":"11:20–12:00","subject":"Flexible Learning: International Education 5","color":"amber"},{"weekday":4,"period":"Period 4","time":"11:20–12:00","subject":"Flexible Learning: International Education 5","color":"amber"},{"weekday":4,"period":"Period 5","time":"13:30–14:10","subject":"Flexible Learning: International Education 6","color":"purple"},{"weekday":4,"period":"Period 6","time":"14:25–15:05","subject":"Flexible Learning: International Education 5","color":"pink"},{"weekday":4,"period":"Period 7","time":"15:20–16:00","subject":"Flexible Learning: International Education 4","color":"blue"},{"weekday":5,"period":"Period 2","time":"09:30–10:10","subject":"Flexible Learning: International Education 1","color":"teal"},{"weekday":5,"period":"Period 3","time":"10:30–11:10","subject":"Flexible Learning: International Education 2","color":"green"},{"weekday":5,"period":"Period 4","time":"11:20–12:00","subject":"Flexible Learning: International Education 3","color":"blue"}],"months":{"2026-01":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2026-01-01":"New Year's Day","2026-01-19":"MLK Jr. Day"},"dayTags":{"2026-01-01":"holiday","2026-01-19":"holiday"},"dayDetails":{}},"2026-02":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2026-02-16":"Presidents' Day"},"dayTags":{"2026-02-16":"holiday"},"dayDetails":{}},"2026-03":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{},"dayTags":{},"dayDetails":{}},"2026-04":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2026-04-03":"Good Friday","2026-04-05":"Easter Sunday"},"dayTags":{"2026-04-03":"holiday","2026-04-05":"holiday"},"dayDetails":{}},"2026-05":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2026-05-25":"Memorial Day"},"dayTags":{"2026-05-25":"holiday"},"dayDetails":{}},"2026-06":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2026-06-19":"Juneteenth"},"dayTags":{"2026-06-19":"holiday"},"dayDetails":{}},"2026-07":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2026-07-04":"Independence Day"},"dayTags":{"2026-07-04":"holiday"},"dayDetails":{}},"2026-08":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{},"dayTags":{},"dayDetails":{}},"2026-09":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2026-09-07":"Labor Day"},"dayTags":{"2026-09-07":"holiday"},"dayDetails":{}},"2026-10":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2026-10-12":"Indigenous Peoples' / Columbus Day"},"dayTags":{"2026-10-12":"holiday"},"dayDetails":{}},"2026-11":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2026-11-11":"Veterans Day","2026-11-26":"Thanksgiving Day"},"dayTags":{"2026-11-11":"holiday","2026-11-26":"holiday"},"dayDetails":{}},"2026-12":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2026-12-25":"Christmas Day"},"dayTags":{"2026-12-25":"holiday"},"dayDetails":{"2026-12-08":{"classes":[],"todos":[],"images":[]}}},"2027-01":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2027-01-01":"New Year's Day","2027-01-18":"MLK Jr. Day"},"dayTags":{"2027-01-01":"holiday","2027-01-18":"holiday"},"dayDetails":{}},"2027-02":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2027-02-15":"Presidents' Day"},"dayTags":{"2027-02-15":"holiday"},"dayDetails":{}},"2027-03":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2027-03-26":"Good Friday","2027-03-28":"Easter Sunday"},"dayTags":{"2027-03-26":"holiday","2027-03-28":"holiday"},"dayDetails":{}},"2027-04":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{},"dayTags":{},"dayDetails":{}},"2027-05":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2027-05-31":"Memorial Day"},"dayTags":{"2027-05-31":"holiday"},"dayDetails":{}},"2027-06":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2027-06-19":"Juneteenth"},"dayTags":{"2027-06-19":"holiday"},"dayDetails":{}},"2027-07":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2027-07-04":"Independence Day"},"dayTags":{"2027-07-04":"holiday"},"dayDetails":{}},"2027-08":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{},"dayTags":{},"dayDetails":{}},"2027-09":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2027-09-06":"Labor Day"},"dayTags":{"2027-09-06":"holiday"},"dayDetails":{}},"2027-10":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2027-10-11":"Indigenous Peoples' / Columbus Day"},"dayTags":{"2027-10-11":"holiday"},"dayDetails":{}},"2027-11":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2027-11-11":"Veterans Day","2027-11-25":"Thanksgiving Day"},"dayTags":{"2027-11-11":"holiday","2027-11-25":"holiday"},"dayDetails":{}},"2027-12":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2027-12-25":"Christmas Day"},"dayTags":{"2027-12-25":"holiday"},"dayDetails":{}},"2028-01":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2028-01-01":"New Year's Day","2028-01-17":"MLK Jr. Day"},"dayTags":{"2028-01-01":"holiday","2028-01-17":"holiday"},"dayDetails":{}},"2028-02":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2028-02-21":"Presidents' Day"},"dayTags":{"2028-02-21":"holiday"},"dayDetails":{}},"2028-03":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{},"dayTags":{},"dayDetails":{}},"2028-04":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2028-04-14":"Good Friday","2028-04-16":"Easter Sunday"},"dayTags":{"2028-04-14":"holiday","2028-04-16":"holiday"},"dayDetails":{}},"2028-05":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2028-05-29":"Memorial Day"},"dayTags":{"2028-05-29":"holiday"},"dayDetails":{}},"2028-06":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2028-06-19":"Juneteenth"},"dayTags":{"2028-06-19":"holiday"},"dayDetails":{}},"2028-07":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2028-07-04":"Independence Day"},"dayTags":{"2028-07-04":"holiday"},"dayDetails":{}},"2028-08":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{},"dayTags":{},"dayDetails":{}},"2028-09":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2028-09-04":"Labor Day"},"dayTags":{"2028-09-04":"holiday"},"dayDetails":{}},"2028-10":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2028-10-09":"Indigenous Peoples' / Columbus Day"},"dayTags":{"2028-10-09":"holiday"},"dayDetails":{}},"2028-11":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2028-11-11":"Veterans Day","2028-11-23":"Thanksgiving Day"},"dayTags":{"2028-11-11":"holiday","2028-11-23":"holiday"},"dayDetails":{}},"2028-12":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2028-12-25":"Christmas Day"},"dayTags":{"2028-12-25":"holiday"},"dayDetails":{}},"2029-01":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2029-01-01":"New Year's Day","2029-01-15":"MLK Jr. Day"},"dayTags":{"2029-01-01":"holiday","2029-01-15":"holiday"},"dayDetails":{}},"2029-02":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2029-02-19":"Presidents' Day"},"dayTags":{"2029-02-19":"holiday"},"dayDetails":{}},"2029-03":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2029-03-30":"Good Friday"},"dayTags":{"2029-03-30":"holiday"},"dayDetails":{}},"2029-04":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2029-04-01":"Easter Sunday"},"dayTags":{"2029-04-01":"holiday"},"dayDetails":{}},"2029-05":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2029-05-28":"Memorial Day"},"dayTags":{"2029-05-28":"holiday"},"dayDetails":{}},"2029-06":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2029-06-19":"Juneteenth"},"dayTags":{"2029-06-19":"holiday"},"dayDetails":{}},"2029-07":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2029-07-04":"Independence Day"},"dayTags":{"2029-07-04":"holiday"},"dayDetails":{}},"2029-08":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{},"dayTags":{},"dayDetails":{}},"2029-09":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2029-09-03":"Labor Day"},"dayTags":{"2029-09-03":"holiday"},"dayDetails":{}},"2029-10":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2029-10-08":"Indigenous Peoples' / Columbus Day"},"dayTags":{"2029-10-08":"holiday"},"dayDetails":{}},"2029-11":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2029-11-11":"Veterans Day","2029-11-22":"Thanksgiving Day"},"dayTags":{"2029-11-11":"holiday","2029-11-22":"holiday"},"dayDetails":{}},"2029-12":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2029-12-25":"Christmas Day"},"dayTags":{"2029-12-25":"holiday"},"dayDetails":{}},"2030-01":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2030-01-01":"New Year's Day","2030-01-21":"MLK Jr. Day"},"dayTags":{"2030-01-01":"holiday","2030-01-21":"holiday"},"dayDetails":{}},"2030-02":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2030-02-18":"Presidents' Day"},"dayTags":{"2030-02-18":"holiday"},"dayDetails":{}},"2030-03":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{},"dayTags":{},"dayDetails":{}},"2030-04":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2030-04-19":"Good Friday","2030-04-21":"Easter Sunday"},"dayTags":{"2030-04-19":"holiday","2030-04-21":"holiday"},"dayDetails":{}},"2030-05":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2030-05-27":"Memorial Day"},"dayTags":{"2030-05-27":"holiday"},"dayDetails":{}},"2030-06":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2030-06-19":"Juneteenth"},"dayTags":{"2030-06-19":"holiday"},"dayDetails":{}},"2030-07":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2030-07-04":"Independence Day"},"dayTags":{"2030-07-04":"holiday"},"dayDetails":{}},"2030-08":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{},"dayTags":{},"dayDetails":{}},"2030-09":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2030-09-02":"Labor Day"},"dayTags":{"2030-09-02":"holiday"},"dayDetails":{}},"2030-10":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2030-10-14":"Indigenous Peoples' / Columbus Day"},"dayTags":{"2030-10-14":"holiday"},"dayDetails":{}},"2030-11":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2030-11-11":"Veterans Day","2030-11-28":"Thanksgiving Day"},"dayTags":{"2030-11-11":"holiday","2030-11-28":"holiday"},"dayDetails":{}},"2030-12":{"focus":"","term":"","tasks":[{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false},{"text":"","done":false}],"monthlyNotes":"","dayNotes":{"2030-12-25":"Christmas Day"},"dayTags":{"2030-12-25":"holiday"},"dayDetails":{}}}}</script></body></html>
